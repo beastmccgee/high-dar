@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05140f" />
+    <title>High-Dar · Vape Deal Finder</title>
+    <meta name="description" content="Find the cheapest after-tax 1g & 2g cannabis carts and disposables near Cedar Rapids, pick your grams or store, and tap direct links for online pickup." />
+    <script>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('highdar-theme') === 'light' ? 'light' : 'dark';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    </script>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2305140f'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%2336ff9a' stroke-width='2'/%3E%3Crect x='13' y='7' width='6' height='15' rx='2' fill='%23f5a623'/%3E%3Crect x='14' y='22' width='4' height='4' rx='1' fill='%23cbd5e1'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-OOQXgeUn.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Be1WzZXU.css">
+  </head>
+  <body>
+    <a class="skip" href="#packs-band">Skip to order builder</a>
+
+    <header class="vault vault--compact" id="vault">
+      <canvas id="stage" aria-hidden="true"></canvas>
+      <div class="vault__radar" aria-hidden="true"></div>
+
+      <div class="vault__top">
+        <p class="wordmark">
+          <span class="wordmark__dot" aria-hidden="true"></span>
+          HIGH-DAR <span class="wordmark__loc">CEDAR RAPIDS</span>
+        </p>
+        <div class="vault__top-right">
+          <p class="week" id="week"></p>
+          <button type="button" class="theme-toggle" id="vault-3d-toggle" aria-expanded="false">3D Vault ▾</button>
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="true">Light mode</button>
+        </div>
+      </div>
+
+      <div class="vault__headline">
+        <p class="vault__pill" id="hero-pill" hidden></p>
+        <h1 id="headline">Scanning 1g &amp; 2g vape deals…</h1>
+        <p id="why"></p>
+      </div>
+
+      <ol class="podium-tags" id="podium-tags" aria-label="Top dispensaries ranked by out-the-door price per gram"></ol>
+
+      <div class="vault__controls" id="controls" hidden>
+        <button type="button" id="btn-replay">Replay sweep</button>
+        <button type="button" id="btn-confetti">Ping steals</button>
+      </div>
+      <p class="demo-flag" id="demo-flag" hidden>Demo data, not real prices</p>
+    </header>
+
+    <main>
+      <details class="tax-bar">
+        <summary>
+          <span>✓ <strong>All prices include estimated tax</strong> — what you actually pay at the register</span>
+          <span class="tax-bar__more">How tax &amp; deals work ▾</span>
+        </summary>
+        <div class="tax-bar__body">
+          <p>Illinois adds <b>~36.3%–39.3%</b> tax on &gt;35% THC vapes; Missouri adds <b>~13.1%</b>. Menus that already include tax (<i>Terrace Milan/Moline &amp; NTI Milan/Galesburg</i>) are never double-taxed. Illinois out-of-state limit is <b>5.0g of vape oil per 21+ ID</b> per checkout.</p>
+          <div class="reality-bar__scale">
+            <span class="bench bench--su">Great deal: ≤ $25/g</span>
+            <span class="bench bench--ok">Good price: $26–$34/g</span>
+            <span class="bench bench--mid">Fair sale: $35–$45/g</span>
+            <span class="bench bench--hi">Typical IL: $52–$75/g</span>
+          </div>
+        </div>
+      </details>
+
+      <section class="band" id="packs-band" aria-labelledby="packs-h">
+        <div class="band__head">
+          <div>
+            <h2 id="packs-h">What do you want to buy?</h2>
+            <p class="band__note">Pick where you're going and how many grams — tap each item to order online pickup at one store.</p>
+          </div>
+        </div>
+
+        <div class="opt-panel">
+          <div class="opt-panel__main">
+            <div class="opt-row">
+              <span class="fgroup__lbl">Where?</span>
+              <div class="chips opt-where-chips" role="group" aria-label="Quick area choices">
+                <button type="button" class="chip is-active" data-where="any">Cheapest Near Us</button>
+                <button type="button" class="chip" data-where="corridor:quad_cities">Quad Cities / Milan</button>
+                <button type="button" class="chip" data-where="corridor:east_dubuque">East Dubuque / Galena</button>
+              </div>
+              <select id="opt-where" class="where-select" aria-label="Or pick a specific dispensary">
+                <option value="any">All stores (best 1 stop)</option>
+              </select>
+            </div>
+
+            <div class="opt-row">
+              <span class="fgroup__lbl">Grams</span>
+              <div class="chips opt-g-pills" role="group" aria-label="Target grams">
+                <button type="button" class="chip" data-g="1">1g</button>
+                <button type="button" class="chip" data-g="2">2g</button>
+                <button type="button" class="chip" data-g="3">3g</button>
+                <button type="button" class="chip is-active" data-g="4">4g</button>
+                <button type="button" class="chip" data-g="5">5g</button>
+                <button type="button" class="chip" data-g="8">8g</button>
+                <button type="button" class="chip" data-g="10">10g</button>
+              </div>
+              <div class="gram-stepper">
+                <button type="button" id="opt-g-minus" class="qty-btn" aria-label="Decrease grams by 0.5">−</button>
+                <input type="number" id="opt-g" min="1" max="24" step="0.5" value="4" aria-label="Custom target grams" />
+                <span class="gram-unit">g</span>
+                <button type="button" id="opt-g-plus" class="qty-btn" aria-label="Increase grams by 0.5">+</button>
+              </div>
+            </div>
+
+            <div class="opt-row opt-row--sub">
+              <div class="chips">
+                <button type="button" class="chip" id="q-opt-live" aria-pressed="false">Live Resin / Rosin only</button>
+                <button type="button" class="chip" id="q-opt-dn" aria-pressed="false">Day &amp; Night (Sativa + Indica)</button>
+              </div>
+
+              <details class="opt-more" id="opt-more">
+                <summary>
+                  <span>More options</span>
+                  <span class="opt-more__active" id="opt-more-summary">1 person · gas incl.</span>
+                </summary>
+                <div class="opt-selects">
+                  <label><span>People (21+ IDs)</span>
+                    <select id="opt-ids">
+                      <option value="1">1 person (5.0g IL max)</option>
+                      <option value="2">2 people (10.0g IL max)</option>
+                      <option value="3">3 people (15.0g IL max)</option>
+                      <option value="4">4 people (20.0g IL max)</option>
+                    </select>
+                  </label>
+                  <label><span>Oil Type</span>
+                    <select id="opt-medium">
+                      <option value="any">Any oil (cheapest)</option>
+                      <option value="live_resin">Live Resin / Rosin</option>
+                      <option value="live_rosin">Live Rosin only</option>
+                    </select>
+                  </label>
+                  <label><span>Cart vs. Disposable</span>
+                    <select id="opt-hw">
+                      <option value="no_pods">510 Carts + Disposables</option>
+                      <option value="cart_510">510 Carts only</option>
+                      <option value="disposable">Disposables only</option>
+                    </select>
+                  </label>
+                  <label><span>Strain Vibe</span>
+                    <select id="opt-effect">
+                      <option value="any">Any (variety)</option>
+                      <option value="day_night">Day &amp; Night (Sativa + Indica)</option>
+                      <option value="indica">Indica only</option>
+                      <option value="sativa">Sativa only</option>
+                    </select>
+                  </label>
+                  <label><span>Max Stops</span>
+                    <select id="opt-stops">
+                      <option value="1" selected>1 store only</option>
+                      <option value="2">Allow 2-stop split</option>
+                      <option value="3">Allow 3-stop split</option>
+                    </select>
+                  </label>
+                  <label class="toggle-wrap opt-gas-toggle">
+                    <input type="checkbox" id="opt-gas" checked />
+                    <span>Include gas from Cedar Rapids</span>
+                  </label>
+                  <label class="toggle-wrap opt-gas-toggle">
+                    <input type="checkbox" id="opt-ft15" />
+                    <span>First-time visitor (−15% full-price)</span>
+                  </label>
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+
+        <div id="opt-tip" class="opt-tip" hidden></div>
+        <div id="opt-result" class="opt-result" aria-live="polite"></div>
+        <div id="opt-alts" class="opt-alts"></div>
+      </section>
+
+      <section class="band band--explorer" id="explorer" aria-labelledby="explorer-h">
+        <div class="explorer__head">
+          <div>
+            <h2 id="explorer-h">All vapes</h2>
+            <p class="band__note" id="explorer-count">Tap any card for tax math &amp; details, or open straight on the dispensary menu.</p>
+          </div>
+        </div>
+
+        <div class="workbench">
+          <div class="workbench__row workbench__row--search">
+            <input type="search" id="f-q" class="search-input" placeholder="Search strain, brand, or store (e.g. Kush, Live Resin, Briq, Milan)…" aria-label="Search vapes" />
+            <label class="sort-wrap">
+              <span>Store</span>
+              <select id="f-store" aria-label="Filter by dispensary">
+                <option value="all">All Stores</option>
+              </select>
+            </label>
+            <label class="sort-wrap">
+              <span>Sort</span>
+              <select id="f-sort" aria-label="Sort results">
+                <option value="per_g">Lowest $/gram</option>
+                <option value="unit">Lowest Total Price ($)</option>
+                <option value="discount">Biggest % Off</option>
+                <option value="thc">Highest THC %</option>
+                <option value="size">2g First</option>
+                <option value="medium">Best Oil First</option>
+                <option value="drive">Closest Drive</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="workbench__quick">
+            <div class="chips" id="quick-filters" role="group" aria-label="Quick vape filters">
+              <button type="button" class="chip" id="qf-deals" aria-pressed="false">On Sale Only</button>
+              <button type="button" class="chip" data-qsize="2g" aria-pressed="false">2g Tanks</button>
+              <button type="button" class="chip" data-qsize="1g" aria-pressed="false">1g Carts/Pens</button>
+              <button type="button" class="chip" id="qf-live" aria-pressed="false">Live Resin / Rosin</button>
+              <button type="button" class="chip" data-qhw="cart_510" aria-pressed="false">510 Carts</button>
+              <button type="button" class="chip" data-qhw="disposable" aria-pressed="false">Disposables</button>
+            </div>
+
+            <details class="more-filters" id="more-filters">
+              <summary>
+                <span>More filters</span>
+                <span class="opt-more__active" id="more-filters-badge" hidden>Active</span>
+              </summary>
+              <div class="more-filters__body">
+                <div class="filter-groups">
+                  <div class="fgroup" data-filter="type">
+                    <span class="fgroup__lbl">Strain</span>
+                    <div class="chips">
+                      <button type="button" class="chip is-active" data-val="all">All</button>
+                      <button type="button" class="chip chip--indica" data-val="indica">Indica</button>
+                      <button type="button" class="chip chip--hybrid" data-val="hybrid">Hybrid</button>
+                      <button type="button" class="chip chip--sativa" data-val="sativa">Sativa</button>
+                    </div>
+                  </div>
+
+                  <div class="fgroup" data-filter="medium">
+                    <span class="fgroup__lbl">Oil</span>
+                    <div class="chips">
+                      <button type="button" class="chip is-active" data-val="all">All</button>
+                      <button type="button" class="chip" data-val="live_rosin">Live Rosin</button>
+                      <button type="button" class="chip" data-val="live_resin">Live / Cured Resin</button>
+                      <button type="button" class="chip" data-val="fsho_terps">Full-Spec / Terps</button>
+                      <button type="button" class="chip" data-val="liquid_diamonds">Liquid Diamonds</button>
+                      <button type="button" class="chip" data-val="distillate">Distillate</button>
+                    </div>
+                  </div>
+
+                  <div class="fgroup" data-filter="hw">
+                    <span class="fgroup__lbl">Type</span>
+                    <div class="chips">
+                      <button type="button" class="chip is-active" data-val="all">All</button>
+                      <button type="button" class="chip" data-val="cart_510">510 Cart</button>
+                      <button type="button" class="chip" data-val="disposable">Disposable / Briq</button>
+                      <button type="button" class="chip" data-val="pod">Pod (Prop. Battery)</button>
+                    </div>
+                  </div>
+
+                  <div class="fgroup" data-filter="size">
+                    <span class="fgroup__lbl">Size</span>
+                    <div class="chips">
+                      <button type="button" class="chip is-active" data-val="1_2">1g &amp; 2g</button>
+                      <button type="button" class="chip" data-val="2g">2g Only</button>
+                      <button type="button" class="chip" data-val="1g">1g Only</button>
+                      <button type="button" class="chip" data-val="all">Include 0.5g</button>
+                    </div>
+                  </div>
+
+                  <div class="fgroup" data-filter="corridor">
+                    <span class="fgroup__lbl">Area</span>
+                    <div class="chips">
+                      <button type="button" class="chip is-active" data-val="all">Anywhere</button>
+                      <button type="button" class="chip" data-val="east_dubuque">E. Dubuque / Galena</button>
+                      <button type="button" class="chip" data-val="quad_cities">Quad Cities / Fulton</button>
+                      <button type="button" class="chip" data-val="tier2">2-Hr / Missouri</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="workbench__row workbench__row--bottom">
+                  <label class="slider-wrap">
+                    <span>Max $/g: <strong id="f-max-lbl">No limit</strong></span>
+                    <input type="range" id="f-max" min="15" max="90" step="1" value="90" />
+                  </label>
+                  <div class="explorer__actions">
+                    <div class="seg" role="group" aria-label="Pricing mode">
+                      <button type="button" class="seg__btn is-active" data-tax="otd">With Tax</button>
+                      <button type="button" class="seg__btn" data-tax="pretax">Pre-Tax</button>
+                      <button type="button" class="seg__btn" data-tax="med">IL Med</button>
+                    </div>
+                    <div class="seg hide-mobile" role="group" aria-label="View mode">
+                      <button type="button" class="seg__btn is-active" data-view="cards">Cards</button>
+                      <button type="button" class="seg__btn" data-view="table">Table</button>
+                    </div>
+                    <button type="button" class="btn-share" id="btn-share">Share Filtered Link</button>
+                    <button type="button" class="btn-reset" id="btn-reset">Reset</button>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="grid" id="explorer-cards"></div>
+        <div class="show-more-wrap" id="show-more-wrap" hidden>
+          <button type="button" class="btn-show-more" id="btn-show-more">Show more vapes</button>
+        </div>
+
+        <div class="table-wrap" id="explorer-table-wrap" hidden>
+          <table class="spec-table" id="explorer-table">
+            <thead>
+              <tr>
+                <th data-col="strain">Strain / Brand</th>
+                <th data-col="type">Type</th>
+                <th data-col="medium">Oil</th>
+                <th data-col="size">Size / HW</th>
+                <th data-col="thc">THC %</th>
+                <th data-col="store">Dispensary</th>
+                <th data-col="per_g" class="num">$/g</th>
+                <th data-col="unit" class="num">Total $</th>
+                <th>Save</th>
+              </tr>
+            </thead>
+            <tbody id="explorer-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <details class="ref-drawer" id="stores-drawer">
+        <summary>
+          <span>Compare all 13 dispensaries &amp; menus</span>
+          <span class="ref-drawer__hint">Tap to open ▾</span>
+        </summary>
+        <div class="ref-drawer__body">
+          <div id="tier2-banner" class="tier2-banner" hidden></div>
+          <div class="stores" id="stores"></div>
+        </div>
+      </details>
+
+      <details class="ref-drawer" id="perks-drawer">
+        <summary>
+          <span>Best days to drive, email promos &amp; VIP rewards</span>
+          <span class="ref-drawer__hint">Tap to open ▾</span>
+        </summary>
+        <div class="ref-drawer__body">
+          <div class="timing-note" id="timing-note">
+            <strong>Weekly deal days:</strong>
+            <span><b>Tuesday</b> BCC 30% off select vapes · <b>Wednesday</b> Fulton 2× points on vapes · <b>Monday</b> Fulton 20% off Aeriz/Elevate/Legacy · <b>First visit</b> 15% off full-price at BCC</span>
+          </div>
+          <p class="band__note" id="stacks-note"></p>
+          <div class="stacks" id="stacks"></div>
+          <div id="promos-band" hidden>
+            <h3 class="sub-h">Active email blasts</h3>
+            <ul class="promos" id="promos"></ul>
+          </div>
+        </div>
+      </details>
+    </main>
+
+    <footer class="foot">
+      <p id="foot-note"></p>
+    </footer>
+
+    <!-- Sticky Saved Pickup List -->
+    <aside class="bag-bar" id="bag-bar" hidden>
+      <div class="bag-bar__summary" id="bag-summary">
+        <button type="button" class="bag-toggle" id="bag-toggle">
+          <span>Saved list: <strong id="bag-count">0</strong> · <span id="bag-grams">0g</span> · <strong id="bag-total">$0.00</strong> w/ tax</span>
+          <span id="bag-limit-badge" class="bag-limit-ok">OK</span>
+        </button>
+        <div class="bag-bar__right">
+          <button type="button" class="btn-mini" id="bag-view-btn">View &amp; Order ▴</button>
+          <button type="button" class="btn-share" id="bag-copy">Copy List</button>
+        </div>
+      </div>
+      <div class="bag-drawer" id="bag-drawer" hidden>
+        <div class="bag-drawer__top">
+          <label class="ids-wrap">
+            <span>People in car (21+ IDs):</span>
+            <select id="bag-ids" aria-label="Number of 21+ adults carpooling">
+              <option value="1">1 person (5.0g IL max)</option>
+              <option value="2">2 people (10.0g IL max)</option>
+              <option value="3">3 people (15.0g IL max)</option>
+              <option value="4">4 people (20.0g IL max)</option>
+            </select>
+          </label>
+          <button type="button" class="btn-reset" id="bag-clear">Clear list</button>
+        </div>
+        <div id="bag-items" class="bag-items"></div>
+        <div id="bag-meters" class="bag-meters"></div>
+        <details class="bag-split-details" id="bag-split-details">
+          <summary>Price, gas &amp; carpool split ▾</summary>
+          <div id="bag-split" class="bag-split"></div>
+        </details>
+      </div>
+    </aside>
+
+    <div class="sheet" id="sheet" hidden>
+      <div class="sheet__card" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+        <button type="button" class="sheet__close" id="sheet-close" aria-label="Close deal details">Close</button>
+        <div id="sheet-body"></div>
+      </div>
+    </div>
+
+  </body>
+</html>

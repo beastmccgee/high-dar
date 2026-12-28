@@ -1,0 +1,44 @@
+{
+  "cycle": "2026-12-28",
+  "wave_label": "Demo Data",
+  "date_range": "Mon Dec 28 – Thu Dec 31",
+  "generated_at": "2026-12-28T07:45:00-06:00",
+  "home_city": "Cedar Rapids, IA",
+  "thresholds": {
+    "distillate": { "metric": "otd_per_g", "STOCK_UP": 25.0, "GOOD": 34.0, "OK": 45.0 },
+    "live_resin": { "metric": "otd_per_g", "STOCK_UP": 35.0, "GOOD": 48.0, "OK": 60.0 },
+    "live_rosin": { "metric": "otd_per_g", "STOCK_UP": 48.0, "GOOD": 65.0, "OK": 80.0 }
+  },
+  "corridors": [
+    { "id": "east_dubuque", "name": "East Dubuque & Galena, IL", "short_name": "East Dubuque / Galena", "drive_min_one_way": 75, "round_trip_miles": 148, "est_gas_usd": 18.0, "tier": 1, "state": "IL" },
+    { "id": "quad_cities", "name": "Quad Cities (Milan / Moline) & Fulton, IL", "short_name": "Quad Cities / Fulton", "drive_min_one_way": 78, "round_trip_miles": 162, "est_gas_usd": 20.0, "tier": 1, "state": "IL" },
+    { "id": "kirksville_mo", "name": "Kirksville, MO (Low-Tax Border Run)", "short_name": "Kirksville, MO", "drive_min_one_way": 130, "round_trip_miles": 255, "est_gas_usd": 31.0, "tier": 2, "state": "MO" }
+  ],
+  "stores": [
+    { "id": "bcc_east_dubuque", "name": "Bridge City Collective", "short_name": "BCC East Dubuque", "city": "East Dubuque, IL", "corridor": "east_dubuque", "tier": 1, "state": "IL", "tax_rate_vape": 0.3625, "effective_tax_included": false, "status": "read", "offer_ids": ["d1", "d2"], "best_otd_per_g": 23.84 },
+    { "id": "nti_milan", "name": "Nature's Treatment (NTI) Milan", "short_name": "NTI Milan", "city": "Milan, IL", "corridor": "quad_cities", "tier": 1, "state": "IL", "tax_rate_vape": 0.375, "effective_tax_included": true, "status": "read", "offer_ids": ["d3"], "best_otd_per_g": 31.0 },
+    { "id": "key_kirksville", "name": "Key Cannabis Kirksville", "short_name": "Key Kirksville (MO)", "city": "Kirksville, MO", "corridor": "kirksville_mo", "tier": 2, "state": "MO", "tax_rate_vape": 0.131, "effective_tax_included": false, "status": "read", "offer_ids": ["d4", "d5"], "best_otd_per_g": 20.36 }
+  ],
+  "offers": {
+    "d1": { "id": "d1", "store": "bcc_east_dubuque", "corridor": "east_dubuque", "title": "BFF's Blueberry Muffin 2g 510 Cart", "strain": "Blueberry Muffin", "strain_type": "indica", "strain_type_label": "Indica", "strain_type_inferred": true, "brands": ["BFF's"], "extract": "distillate", "medium": "distillate", "medium_label": "Distillate", "hardware": "cart_510", "hardware_label": "510 Cart", "unit_grams": 2.0, "total_grams": 2.0, "size_label": "2g", "pre_tax_each": 35.0, "otd_each": 47.69, "pre_tax_per_g": 17.5, "otd_per_g": 23.84, "tax_rate": 0.3625, "tax_included": false, "discount_pct": 50, "thc_pct": 86.2, "verdict": "STOCK_UP", "is_deal": true, "is_everyday": false, "promo_text": "50% OFF", "regular_price": 70.0, "colors": { "primary": "#ec4899", "accent": "#fde047", "text": "#fff", "oil": "#f5b82e" }, "label": "BFF's" },
+    "d2": { "id": "d2", "store": "bcc_east_dubuque", "corridor": "east_dubuque", "title": "Cresco Bio Jesus 1g Liquid Live Resin Cart", "strain": "Bio Jesus", "strain_type": "indica", "strain_type_label": "Indica", "strain_type_inferred": false, "brands": ["Cresco"], "extract": "live_resin", "medium": "live_resin", "medium_label": "Live Resin", "hardware": "cart_510", "hardware_label": "510 Cart", "unit_grams": 1.0, "total_grams": 1.0, "size_label": "1g", "pre_tax_each": 24.0, "otd_each": 32.7, "pre_tax_per_g": 24.0, "otd_per_g": 32.7, "tax_rate": 0.3625, "tax_included": false, "discount_pct": 40, "thc_pct": 79.4, "verdict": "STOCK_UP", "is_deal": true, "is_everyday": false, "promo_text": "40% OFF", "regular_price": 40.0, "colors": { "primary": "#0f766e", "accent": "#f59e0b", "text": "#fff", "oil": "#d97706" }, "label": "Cresco" },
+    "d3": { "id": "d3", "store": "nti_milan", "corridor": "quad_cities", "title": "Select Briq2 Strawberry Cough 2g Disposable", "strain": "Strawberry Cough", "strain_type": "sativa", "strain_type_label": "Sativa", "strain_type_inferred": true, "brands": ["Select Briq"], "extract": "distillate", "medium": "liquid_diamonds", "medium_label": "Liquid Diamonds", "hardware": "disposable", "hardware_label": "Disposable", "unit_grams": 2.0, "total_grams": 2.0, "size_label": "2g", "pre_tax_each": 45.09, "otd_each": 62.0, "pre_tax_per_g": 22.55, "otd_per_g": 31.0, "tax_rate": 0.375, "tax_included": true, "discount_pct": 25, "thc_pct": 89.1, "verdict": "GOOD", "is_deal": true, "is_everyday": false, "promo_text": "25% OFF", "regular_price": 82.0, "colors": { "primary": "#1a1f24", "accent": "#ff6b2b", "text": "#fff", "oil": "#f5b82e" }, "label": "Select Briq" },
+    "d4": { "id": "d4", "store": "key_kirksville", "corridor": "kirksville_mo", "title": "Good Day Farm Blue Dream 2g Disposable", "strain": "Blue Dream", "strain_type": "hybrid", "strain_type_label": "Hybrid", "strain_type_inferred": false, "brands": ["Good Day Farm"], "extract": "distillate", "medium": "live_terps", "medium_label": "Live Terps / CDT", "hardware": "disposable", "hardware_label": "Disposable", "unit_grams": 2.0, "total_grams": 2.0, "size_label": "2g", "pre_tax_each": 36.0, "otd_each": 40.72, "pre_tax_per_g": 18.0, "otd_per_g": 20.36, "tax_rate": 0.131, "tax_included": false, "thc_pct": 84.5, "verdict": "STOCK_UP", "is_deal": true, "is_everyday": true, "promo_text": "", "colors": { "primary": "#15803d", "accent": "#fde047", "text": "#fff", "oil": "#f5b82e" }, "label": "Good Day Farm" },
+    "d5": { "id": "d5", "store": "key_kirksville", "corridor": "kirksville_mo", "title": "Vibe Ice Cream Cake 1g Live Rosin Pen", "strain": "Ice Cream Cake", "strain_type": "indica", "strain_type_label": "Indica", "strain_type_inferred": false, "brands": ["Vibe"], "extract": "live_rosin", "medium": "live_rosin", "medium_label": "Live Rosin", "hardware": "disposable", "hardware_label": "Disposable", "unit_grams": 1.0, "total_grams": 1.0, "size_label": "1g", "pre_tax_each": 40.0, "otd_each": 45.24, "pre_tax_per_g": 40.0, "otd_per_g": 45.24, "tax_rate": 0.131, "tax_included": false, "thc_pct": 76.8, "verdict": "STOCK_UP", "is_deal": true, "is_everyday": false, "promo_text": "20% OFF", "regular_price": 50.0, "colors": { "primary": "#581c87", "accent": "#f472b6", "text": "#fff", "oil": "#f5e3a1" }, "label": "Vibe" }
+  },
+  "champions": {
+    "podium": [
+      { "store": "key_kirksville", "short_name": "Key Kirksville (MO)", "offer_id": "d4", "otd_per_g": 20.36, "status": "read" },
+      { "store": "bcc_east_dubuque", "short_name": "BCC East Dubuque", "offer_id": "d1", "otd_per_g": 23.84, "status": "read" },
+      { "store": "nti_milan", "short_name": "NTI Milan", "offer_id": "d3", "otd_per_g": 31.0, "status": "read" }
+    ]
+  },
+  "plan": {
+    "headline": "$20.36/g OTD at Key Kirksville (MO)",
+    "why": "Demo week preview: compare Indica/Sativa/Hybrid, Live Rosin vs Distillate, and share filtered URLs with your carpool crew.",
+    "winner": null,
+    "corridors": []
+  },
+  "stacks": { "summary": "Demo mode.", "programs": [] },
+  "active_promos": []
+}
